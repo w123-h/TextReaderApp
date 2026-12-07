@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="@dimen/screen_padding">
 
     <Button
         android:id="@+id/openButton"
@@ -15,7 +15,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="12dp">
+        android:layout_marginTop="@dimen/block_spacing">
 
         <ScrollView
             android:id="@+id/scrollView"
@@ -29,8 +29,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textIsSelectable="true"
-                android:textSize="16sp"
-                android:lineSpacingExtra="4dp" />
+                android:textSize="@dimen/body_text_size"
+                android:lineSpacingExtra="@dimen/line_spacing" />
         </ScrollView>
 
         <TextView
@@ -41,7 +41,7 @@
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:padding="16dp"
+            android:padding="@dimen/placeholder_padding"
             android:text="@string/placeholder"
             android:textColor="@color/purple_500"
             android:textAppearance="?android:attr/textAppearanceMedium" />
@@ -59,8 +59,8 @@
         android:id="@+id/errorText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textColor="@android:color/holo_red_dark"
+        android:layout_marginTop="@dimen/error_top_margin"
+        android:textColor="@color/error_text"
         android:visibility="gone" />
 
 </LinearLayout>

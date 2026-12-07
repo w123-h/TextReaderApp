@@ -20,7 +20,6 @@ object BookParser {
             "txt" -> readAsText(context, uri)
             else -> {
                 // Если расширение неизвестно, пробуем прочитать как текст.
-                // Если внутри окажется FB2 — разберём его как XML.
                 val text = readAsText(context, uri)
                 if (text.contains("<FictionBook", ignoreCase = true)) {
                     parseFb2(context, uri)
@@ -32,11 +31,10 @@ object BookParser {
     }
 
     private fun readAsText(context: Context, uri: Uri): String {
-        val input = context.contentResolver.openInputStream(uri)
-            ?: throw IOException("Не удалось открыть файл")
+        // Открытие файла с проверкой на наличие содержимого
+        val input = context.contentResolver.openInputStream(uri) ?: throw IOException("Не удалось открыть файл")
 
-        input.use { stream ->
-            val bytes = stream.readBytes()
+        input.use { stream -> val bytes = stream.readBytes()
 
             // Большинство txt в UTF-8, но старые файлы часто в Windows-1251.
             val utf8 = String(bytes, Charsets.UTF_8)
@@ -46,29 +44,24 @@ object BookParser {
                 utf8
             }
 
-            // Стандартные текстовые API: убираем BOM и приводим переводы строк.
+            // Стандартные текстовые API: убираем BOM (Byte Order Mark) и приводим переводы строк.
             if (TextTools.isEmpty(text)) return ""
             return TextTools.normalizeLineBreaks(TextTools.stripBom(text))
         }
     }
 
-    /**
-     * FB2 — это XML. Извлекаем текст из раздела <Body>: параграфы <p>,
-     * заголовки <title> и границы <section> преобразуем в переводы строк.
-     */
     private fun parseFb2(context: Context, uri: Uri): String {
-        val input = context.contentResolver.openInputStream(uri)
-            ?: throw IOException("Не удалось открыть FB2-файл")
+        val input = context.contentResolver.openInputStream(uri) ?: throw IOException("Не удалось открыть FB2-файл")
 
-        val parser = Xml.newPullParser()
-        val result = StringBuilder()
+        val parser = Xml.newPullParser()    // 1. создали "читалку" XML
+        val result = StringBuilder()        // 2. создали "блокнот" для текста
 
         input.use { stream ->
             // null = кодировку берём из XML-декларации самого файла
             parser.setInput(stream, null)
 
-            var inBody = false
-            var event = parser.eventType
+            var inBody = false              // 1. флажок "мы внутри <body>?"
+            var event = parser.eventType    // 2. текущее событие парсера
 
             while (event != XmlPullParser.END_DOCUMENT) {
                 when (event) {

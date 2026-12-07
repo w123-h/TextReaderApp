@@ -25,8 +25,9 @@ class ReaderScreen(private val activity: ComponentActivity) {
     private val filePicker = FilePicker(activity)
     private val fileLoader = FileLoader(activity.applicationContext)
 
+    // настройка экрана при создании
     init {
-        activity.setContentView(R.layout.activity_main)
+        activity.setContentView(R.layout.activity_main) // показать разметку на экране
 
         openButton = activity.findViewById(R.id.openButton)
         progressBar = activity.findViewById(R.id.progressBar)
@@ -35,7 +36,7 @@ class ReaderScreen(private val activity: ComponentActivity) {
         placeholderText = activity.findViewById(R.id.placeholderText)
         errorText = activity.findViewById(R.id.errorText)
 
-        val pickFile = { filePicker.open(::onFilePicked) }
+        val pickFile = { filePicker.open(::onFilePicked) } // повесить на кнопку и заглушку действие: «открой выбор файла»
         openButton.setOnClickListener { pickFile() }
         placeholderText.setOnClickListener { pickFile() }
     }
