@@ -4,5 +4,7 @@
         <item name="colorPrimary">@color/purple_500</item>
         <item name="colorPrimaryDark">@color/purple_700</item>
         <item name="colorAccent">@color/teal_200</item>
+        <!-- Светлый фон, чтобы чёрный текст был читаемым и в тёмной теме системы -->
+        <item name="android:windowBackground">@color/white</item>
     </style>
 </resources>

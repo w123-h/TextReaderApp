@@ -18,6 +18,7 @@ class ReaderScreen(private val activity: ComponentActivity) {
 
     private val openButton: Button
     private val backButton: Button
+    private val exitButton: Button
     private val fileNameText: TextView
     private val progressBar: ProgressBar
     private val scrollView: ScrollView
@@ -37,6 +38,7 @@ class ReaderScreen(private val activity: ComponentActivity) {
 
         openButton = activity.findViewById(R.id.openButton)
         backButton = activity.findViewById(R.id.backButton)
+        exitButton = activity.findViewById(R.id.exitButton)
         fileNameText = activity.findViewById(R.id.fileNameText)
         progressBar = activity.findViewById(R.id.progressBar)
         scrollView = activity.findViewById(R.id.scrollView)
@@ -48,6 +50,7 @@ class ReaderScreen(private val activity: ComponentActivity) {
         openButton.setOnClickListener { pickFile() }
         placeholderText.setOnClickListener { pickFile() }
         backButton.setOnClickListener { goBack() }
+        exitButton.setOnClickListener { closeFile() }
 
         // Системная кнопка Back работает так же, как кнопка «Назад» на экране.
         activity.onBackPressedDispatcher.addCallback(
@@ -97,6 +100,13 @@ class ReaderScreen(private val activity: ComponentActivity) {
         }
     }
 
+    /** Выйти из файла: очистить историю и вернуться к стартовому экрану. */
+    private fun closeFile() {
+        currentFile = null
+        history.clear()
+        showPlaceholder()
+    }
+
     /** Вернуться к предыдущему файлу или к стартовому экрану. */
     private fun goBack() {
         if (history.isNotEmpty()) {
@@ -122,6 +132,7 @@ class ReaderScreen(private val activity: ComponentActivity) {
         )
         val hasContent = currentFile != null || history.isNotEmpty()
         backButton.visibility = if (hasContent) View.VISIBLE else View.GONE
+        exitButton.visibility = if (hasContent) View.VISIBLE else View.GONE
 
         val name = currentFile?.name.orEmpty()
         fileNameText.text = name
@@ -134,6 +145,7 @@ class ReaderScreen(private val activity: ComponentActivity) {
                 progressBar.visibility = View.VISIBLE
                 openButton.isEnabled = false
                 backButton.isEnabled = false
+                exitButton.isEnabled = false
                 scrollView.visibility = View.GONE
                 placeholderText.visibility = View.GONE
                 errorText.visibility = View.GONE
@@ -144,6 +156,7 @@ class ReaderScreen(private val activity: ComponentActivity) {
                 progressBar.visibility = View.GONE
                 openButton.isEnabled = true
                 backButton.isEnabled = true
+                exitButton.isEnabled = true
                 updateButtons()
                 placeholderText.visibility = View.GONE
                 errorText.visibility = View.GONE
@@ -156,6 +169,7 @@ class ReaderScreen(private val activity: ComponentActivity) {
                 progressBar.visibility = View.GONE
                 openButton.isEnabled = true
                 backButton.isEnabled = true
+                exitButton.isEnabled = true
                 updateButtons()
                 scrollView.visibility = View.GONE
                 placeholderText.visibility = View.GONE
