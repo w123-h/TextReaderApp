@@ -83,12 +83,6 @@ fun ReaderApp() {
         }
     }
 
-    fun closeFile() {
-        current = null
-        history.clear()
-        state = ScreenState.Placeholder
-    }
-
     val picker = rememberFilePicker { uri -> if (uri != null) load(uri) }
 
     // Системная кнопка Back работает так же, как «Назад».
@@ -112,11 +106,7 @@ fun ReaderApp() {
                     .padding(top = ReaderDimens.Spacing),
                 enabled = state !is ScreenState.Loading
             ) {
-                Text(
-                    text = stringResource(
-                        if (current != null) R.string.choose_file else R.string.open_file
-                    )
-                )
+                Text(stringResource(R.string.open_file))
             }
             Button(
                 onClick = { goBack() },
@@ -125,14 +115,6 @@ fun ReaderApp() {
                         state !is ScreenState.Loading
             ) {
                 Text(stringResource(R.string.back))
-            }
-            Button(
-                onClick = { closeFile() },
-                modifier = Modifier.padding(top = ReaderDimens.Spacing),
-                enabled = (current != null || history.isNotEmpty()) &&
-                        state !is ScreenState.Loading
-            ) {
-                Text(stringResource(R.string.exit_file))
             }
         }
 

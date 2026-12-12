@@ -2,10 +2,8 @@
 <resources>
     <string name="app_name">Текстовый ридер</string>
     <string name="open_file">Открыть файл</string>
-    <string name="choose_file">Выбрать другой файл</string>
     <string name="back">Назад</string>
-    <string name="exit_file">Выйти из файла</string>
-    <string name="placeholder">Нажмите «Открыть файл» (или эту надпись) и выберите файл .txt или .fb2</string>
+    <string name="placeholder">Нажмите «Открыть файл» и выберите файл</string>
     <string name="error_empty_file">Файл пуст или не содержит текста</string>
     <string name="error_read">Не удалось прочитать файл: %1$s</string>
 </resources>
