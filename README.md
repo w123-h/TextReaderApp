@@ -36,5 +36,12 @@ app/src/main/java/com/example/textreader/
 ├── UriExt.kt        — получение имени файла из Uri
 ├── TextTools.kt     — работа с текстом на стандартных API (TextUtils, kotlin.text)
 └── BookParser.kt    — чтение .txt и разбор .fb2 (XmlPullParser)
-app/src/main/res/layout/activity_main.xml — разметка экрана
+app/src/main/res/
+├── layout/activity_main.xml — разметка экрана
+└── values/
+    ├── colors.xml   — все цвета
+    ├── dimens.xml   — все размеры
+    ├── styles.xml   — текстовые стили (аналог Type.kt)
+    ├── strings.xml  — строки
+    └── themes.xml   — тема приложения
 ```

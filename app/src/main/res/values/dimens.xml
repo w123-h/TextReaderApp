@@ -3,6 +3,8 @@
     <dimen name="screen_padding">16dp</dimen>
     <dimen name="block_spacing">12dp</dimen>
     <dimen name="body_text_size">16sp</dimen>
+    <dimen name="hint_text_size">16sp</dimen>
+    <dimen name="error_text_size">14sp</dimen>
     <dimen name="line_spacing">4dp</dimen>
     <dimen name="placeholder_padding">16dp</dimen>
     <dimen name="error_top_margin">8dp</dimen>

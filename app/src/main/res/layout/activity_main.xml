@@ -29,8 +29,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textIsSelectable="true"
-                android:textSize="@dimen/body_text_size"
-                android:lineSpacingExtra="@dimen/line_spacing" />
+                android:textAppearance="@style/TextReaderBody" />
         </ScrollView>
 
         <TextView
@@ -43,8 +42,7 @@
             android:focusable="true"
             android:padding="@dimen/placeholder_padding"
             android:text="@string/placeholder"
-            android:textColor="@color/purple_500"
-            android:textAppearance="?android:attr/textAppearanceMedium" />
+            android:textAppearance="@style/TextReaderHint" />
 
         <ProgressBar
             android:id="@+id/progressBar"
@@ -60,7 +58,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/error_top_margin"
-        android:textColor="@color/error_text"
+        android:textAppearance="@style/TextReaderError"
         android:visibility="gone" />
 
 </LinearLayout>
