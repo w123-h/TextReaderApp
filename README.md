@@ -1,7 +1,7 @@
 # Текстовый ридер (Android)
 
 Приложение для Android, которое открывает текстовый файл и отображает его
-содержимое на экране с вертикальной прокруткой.
+содержимое на экране с вертикальной прокруткой. Интерфейс написан на **Jetpack Compose (Kotlin)**.
 
 ## Возможности
 
@@ -29,20 +29,18 @@
 
 ```
 app/src/main/java/com/example/textreader/
-├── MainActivity.kt  — только точка входа (создаёт ReaderScreen)
-├── ReaderScreen.kt  — UI: разметка, клики, отображение состояний
-├── ScreenState.kt   — состояния экрана (загрузка/текст/ошибка)
-├── FilePicker.kt    — системный выбор файла (SAF)
+├── MainActivity.kt  — только точка входа (setContent)
+├── ReaderApp.kt     — Composable: кнопки, загрузка, история, прокрутка текста
+├── ScreenState.kt   — состояния экрана (заполнитель/загрузка/текст/ошибка)
+├── LoadedFile.kt    — имя и текст открытого файла
+├── FilePicker.kt    — rememberFilePicker SAF (OpenDocument)
 ├── FileLoader.kt    — фоновое чтение файла (корутины)
 ├── UriExt.kt        — получение имени файла из Uri
 ├── TextTools.kt     — работа с текстом на стандартных API (TextUtils, kotlin.text)
-└── BookParser.kt    — чтение .txt и разбор .fb2 (XmlPullParser)
-app/src/main/res/
-├── layout/activity_main.xml — разметка экрана
-└── values/
-    ├── colors.xml   — все цвета
-    ├── dimens.xml   — все размеры
-    ├── styles.xml   — текстовые стили (аналог Type.kt)
-    ├── strings.xml  — строки
-    └── themes.xml   — тема приложения
+├── BookParser.kt    — чтение .txt и разбор .fb2 (XmlPullParser)
+└── ui/theme/
+    ├── Color.kt     — цвета
+    ├── Dimens.kt    — размеры
+    └── Theme.kt     — светлая Compose-тема
+app/src/main/res/values/strings.xml — строки интерфейса
 ```

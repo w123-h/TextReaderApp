@@ -2,26 +2,28 @@ package com.example.textreader
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import com.example.textreader.ui.theme.ReaderTheme
 
 /**
- * Точка входа: создать экран и передать ему управление.
+ * Точка входа: только запуск Compose-экрана.
  */
-class MainActivity : AppCompatActivity() {
-
-    private lateinit var screen: ReaderScreen
+class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        screen = ReaderScreen(this)
-
-        // Если приложение открыто из файлового менеджера — сразу читаем файл.
-        intent?.data?.let { screen.openUri(it) }
+        enableEdgeToEdge()
+        setContent {
+            ReaderTheme {
+                ReaderApp()
+            }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        intent.data?.let { screen.openUri(it) }
     }
 }
