@@ -23,12 +23,14 @@ class FilePicker(activity: ComponentActivity) {
 
     companion object {
         /** Явно перечисляем типы, чтобы в диалоге отображались .txt и .fb2. */
+        // "*/*" первым: некоторые провайдеры учитывают только первый тип,
+        // из-за чего .txt пропадал, а .md (text/plain) отображался.
         private val TYPES = arrayOf(
+            "*/*",
             "text/plain",
             "application/xml",
             "text/xml",
-            "application/octet-stream",
-            "*/*"
+            "application/octet-stream"
         )
     }
 
