@@ -64,6 +64,11 @@ class ReaderScreen(private val activity: ComponentActivity) {
         )
     }
 
+    /** Открыть файл, полученный извне (Intent VIEW). */
+    fun openUri(uri: Uri) {
+        onFilePicked(uri)
+    }
+
     private fun onFilePicked(uri: Uri?) {
         if (uri == null) return
 
