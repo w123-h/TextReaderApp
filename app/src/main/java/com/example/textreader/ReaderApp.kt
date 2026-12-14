@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import com.example.textreader.ui.theme.ReaderColors
 import com.example.textreader.ui.theme.ReaderDimens
 import kotlinx.coroutines.launch
@@ -103,7 +104,7 @@ fun ReaderApp() {
                 onClick = { picker.launch(FileTypes.TYPES) },
                 modifier = Modifier
                     .weight(1.4f)
-                    .padding(top = ReaderDimens.Spacing),
+                    .padding(top = 8.dp),
                 enabled = state !is ScreenState.Loading
             ) {
                 Text(stringResource(R.string.open_file))
