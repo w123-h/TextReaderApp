@@ -95,29 +95,6 @@ fun ReaderApp() {
             .padding(ReaderDimens.ScreenPadding),
         verticalArrangement = Arrangement.spacedBy(ReaderDimens.Spacing)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(ReaderDimens.Spacing)
-        ) {
-            Button(
-                onClick = { picker.launch(FileTypes.TYPES) },
-                modifier = Modifier
-                    .weight(1.4f)
-                    .padding(top = ReaderDimens.Spacing),
-                enabled = state !is ScreenState.Loading
-            ) {
-                Text(stringResource(R.string.open_file))
-            }
-            Button(
-                onClick = { goBack() },
-                modifier = Modifier.padding(top = ReaderDimens.Spacing),
-                enabled = (current != null || history.isNotEmpty()) &&
-                        state !is ScreenState.Loading
-            ) {
-                Text(stringResource(R.string.back))
-            }
-        }
-
         val name = current?.name.orEmpty()
         if (name.isNotBlank()) {
             Text(
@@ -127,7 +104,7 @@ fun ReaderApp() {
             )
         }
 
-        Box(modifier = Modifier.fillMaxSize()) {
+        Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
             when (state) {
                 is ScreenState.Placeholder -> {
                     Text(
@@ -173,6 +150,27 @@ fun ReaderApp() {
                         modifier = Modifier.align(Alignment.Center)
                     )
                 }
+            }
+        }
+
+        // Кнопки внизу экрана
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(ReaderDimens.Spacing)
+        ) {
+            Button(
+                onClick = { picker.launch(FileTypes.TYPES) },
+                modifier = Modifier.weight(1.4f),
+                enabled = state !is ScreenState.Loading
+            ) {
+                Text(stringResource(R.string.open_file))
+            }
+            Button(
+                onClick = { goBack() },
+                enabled = (current != null || history.isNotEmpty()) &&
+                        state !is ScreenState.Loading
+            ) {
+                Text(stringResource(R.string.back))
             }
         }
     }
